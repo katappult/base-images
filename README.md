@@ -7,7 +7,7 @@ directement `eclipse-temurin` ou `node`.
 |---|---|---|
 | `ghcr.io/katappult/base-jre25` | JRE 25 Temurin, Ubuntu 24.04 | backends Java (base Jib : `jib.from.image`) |
 | `ghcr.io/katappult/base-jdk25` | JDK 25 Temurin (contient la JRE 25), Ubuntu 24.04 | outillage de build (compilation dans un conteneur) |
-| `ghcr.io/katappult/base-node22` | Node 22 Alpine, sans npm / npx / corepack, avec `envsubst` | étape d'exécution d'un frontend Node (Next.js standalone…) |
+| `ghcr.io/katappult/base-node22` | Node 22 Alpine, sans npm / npx / corepack ni `envsubst` | étape d'exécution d'un frontend Node (Next.js standalone…) |
 | `ghcr.io/katappult/base-node22-build` | Node 22 Alpine, avec npm | étapes `npm ci` / build d'un frontend |
 
 Toutes les images ont :

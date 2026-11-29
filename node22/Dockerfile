@@ -9,8 +9,7 @@ ENV TZ=UTC NEXT_TELEMETRY_DISABLED=1
 RUN apk upgrade --no-cache && apk add --no-cache ca-certificates tzdata
 
 FROM build AS runtime
-# gettext : envsubst (config runtime public/config.js générée au démarrage par certains frontends)
-RUN apk add --no-cache gettext \
- && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+# Pas de gettext (envsubst) : aucun frontend ne s'en sert, et il tire libxml2 (CVE récurrentes)
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
       /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 ENV NODE_ENV=production
