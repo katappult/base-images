@@ -117,7 +117,7 @@ jobs:
       - id: trivy-day
         run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
       - name: Cache base Trivy
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/trivy
           key: trivy-db-${{ steps.trivy-day.outputs.day }}
