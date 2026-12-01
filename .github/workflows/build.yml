@@ -143,7 +143,7 @@ jobs:
           category: ${{ matrix.name }}
       - name: Rapports en artefact
         if: always() && hashFiles('trivy.txt') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rapport-${{ matrix.name }}
           path: |
@@ -177,7 +177,7 @@ jobs:
         if: env.PUBLISH == 'true' && steps.meta.outputs.changed != 'true' && !inputs.force
         run: |
           echo "::notice::${{ matrix.name }} : contenu identique à $IMAGE:${{ matrix.major }}, pas de nouvelle image."
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: steps.push.outputs.ref != ''
         with:
           name: published-${{ matrix.name }}
