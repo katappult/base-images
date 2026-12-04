@@ -1,6 +1,7 @@
 # Images de base : build, scan Trivy, publication GHCR, propagation aux repos qui les utilisent.
 #
 #   ghcr.io/katappult/base-jre25        JRE 25 Temurin, Ubuntu 24.04   -> backends Java (Jib)
+#   ghcr.io/katappult/base-jre25-media  base-jre25 + ffmpeg/ffprobe    -> backends Java qui convertissent des vidéos (GTP)
 #   ghcr.io/katappult/base-jdk25        JDK 25 Temurin, Ubuntu 24.04   -> outillage de build (contient la JRE 25)
 #   ghcr.io/katappult/base-node22       Node 22 Alpine, runtime         -> étape runner des frontends Next.js
 #   ghcr.io/katappult/base-node22-build Node 22 Alpine, avec npm        -> étapes deps / builder des frontends
@@ -32,7 +33,7 @@ on:
     - cron: '0 4 * * 1'
   push:
     branches: [main]
-    paths: ['jre25/**', 'jdk25/**', 'node22/**', '.trivyignore', 'trivy-secret.yaml', '.github/workflows/build.yml']
+    paths: ['jre25/**', 'jre25-media/**', 'jdk25/**', 'node22/**', '.trivyignore', 'trivy-secret.yaml', '.github/workflows/build.yml']
   pull_request:
   workflow_dispatch:
     inputs:
@@ -64,6 +65,7 @@ jobs:
       matrix:
         include:
           - { name: base-jre25,        context: jre25,  target: "",      major: "25", version_var: JAVA_VERSION }
+          - { name: base-jre25-media,  context: jre25-media, target: "", major: "25", version_var: JAVA_VERSION }
           - { name: base-jdk25,        context: jdk25,  target: "",      major: "25", version_var: JAVA_VERSION }
           - { name: base-node22,       context: node22, target: runtime, major: "22", version_var: NODE_VERSION }
           - { name: base-node22-build, context: node22, target: build,   major: "22", version_var: NODE_VERSION }
@@ -112,7 +114,7 @@ jobs:
       - name: Test UID OpenShift
         run: |
           docker run --rm --user 1000770000:0 --entrypoint sh "$LOCAL" -c \
-            'id; (command -v java >/dev/null && java -version) || node -e "console.log(process.version)"'
+            'id; (command -v java >/dev/null && java -version) || node -e "console.log(process.version)"; ! command -v ffmpeg >/dev/null || ffmpeg -hide_banner -version | head -1'
 
       - id: trivy-day
         run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"

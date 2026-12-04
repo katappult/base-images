@@ -3,7 +3,7 @@
 version: 2
 updates:
   - package-ecosystem: docker
-    directories: ["/jre25", "/jdk25", "/node22"]
+    directories: ["/jre25", "/jre25-media", "/jdk25", "/node22"]
     schedule: { interval: weekly, day: monday, time: "03:00", timezone: UTC }
     groups:
       upstream: { patterns: ["*"] }
