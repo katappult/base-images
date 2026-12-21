@@ -2,7 +2,7 @@
 # Variante séparée pour que les autres backends ne portent pas ffmpeg (taille, surface CVE).
 # Même amont épinglé que jre25 : Dependabot met les deux à jour ensemble.
 # GTP : conversion des vidéos iPhone (.mov HEVC) en MP4 H.264 + AAC, image d'aperçu (VideoTranscodingService).
-FROM eclipse-temurin:25-jre-noble@sha256:a98128a57de944a72bd31fbc79b898edd5a5864d3652071d5bbd2160ab7d7dce
+FROM eclipse-temurin:25-jre-noble@sha256:4d4dcd22a86e89648ddee73ca484ae307df38d26c33a7475fe0b0458d2da2c0e
 
 ENV DEBIAN_FRONTEND=noninteractive TZ=UTC LANG=C.UTF-8
 RUN apt-get update \
